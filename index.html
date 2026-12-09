@@ -112,14 +112,69 @@
 </main>
 <footer><div class="wrap footer-row"><div>© 2026 МедЛайн. Демонстрационный учебный проект.</div><div class="footer-links"><a href="privacy.html">Политика конфиденциальности</a><a href="consent.html">Согласие на обработку данных</a></div></div></footer>
 <script>
-  const menuBtn=document.getElementById('menuBtn'),nav=document.getElementById('nav');
-  menuBtn.addEventListener('click',()=>nav.classList.toggle('open'));
-  nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
-  document.getElementById('bookingForm').addEventListener('submit',e=>{
-    e.preventDefault();
-    if(!e.currentTarget.reportValidity()) return;
-    document.getElementById('notice').classList.add('show');
-    e.currentTarget.reset();
-  });
+
+const menuBtn = document.getElementById('menuBtn');
+const nav = document.getElementById('nav');
+
+menuBtn.addEventListener('click', () => nav.classList.toggle('open'));
+nav.querySelectorAll('a').forEach(a =>
+  a.addEventListener('click', () => nav.classList.remove('open'))
+);
+
+// Данные Telegram-бота
+const BOT_TOKEN = '9122128232:AAEelTlLyelu0l6lMg1GsEGXDilt8zocaEE';
+const CHAT_ID = '5513416839';
+
+document.getElementById('bookingForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+
+  const form = e.currentTarget;
+  if (!form.reportValidity()) return;
+
+  const name = form.elements.name.value.trim();
+  const phone = form.elements.phone.value.trim();
+  const service = form.elements.service.value;
+  const comment = form.elements.comment.value.trim();
+
+  const message =
+    '📩 Новая заявка с сайта МедЛайн\n\n' +
+    '👤 Имя: ' + name + '\n' +
+    '📞 Телефон: ' + phone + '\n' +
+    '🩺 Направление: ' + service + '\n' +
+    '💬 Комментарий: ' + (comment || 'Нет');
+
+  const button = form.querySelector('button[type="submit"]');
+  const notice = document.getElementById('notice');
+
+  button.disabled = true;
+  button.textContent = 'Отправка...';
+
+  try {
+    await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: {
+        'Content-Type': 'application/x-www-form-urlencoded'
+      },
+      body: new URLSearchParams({
+        chat_id: CHAT_ID,
+        text: message
+      })
+    });
+
+    notice.textContent =
+      'Запрос отправлен. Проверьте Telegram, чтобы убедиться, что бот получил заявку.';
+    notice.classList.add('show');
+    form.reset();
+
+  } catch (error) {
+    notice.textContent = 'Не удалось отправить запрос. Попробуйте ещё раз.';
+    notice.classList.add('show');
+  } finally {
+    button.disabled = false;
+    button.textContent = 'Отправить заявку';
+  }
+});
+
 </script>
 </body></html>
