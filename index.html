@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>МедЛайн — частная клиника в Москве</title>
+  <meta name="description" content="Частная клиника МедЛайн: консультации врачей, диагностика и профилактика. Запишитесь на приём онлайн.">
+  <meta name="keywords" content="частная клиника, врачи, диагностика, запись к врачу, Москва">
+  <meta name="robots" content="index,follow">
+  <meta property="og:title" content="МедЛайн — забота о вашем здоровье">
+  <meta property="og:description" content="Консультации специалистов и диагностика в одном месте.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#0e7777">
+  <link rel="canonical" href="https://example.ru/">
+  <style>
+    :root{--teal:#087b78;--teal2:#0e9690;--ink:#17313d;--muted:#607681;--pale:#eef7f6;--line:#dce9e8;--white:#fff;--gold:#e5ad55}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:#f7fbfa;line-height:1.55}
+    a{color:inherit;text-decoration:none}.wrap{width:min(1160px,calc(100% - 40px));margin:auto}
+    header{position:sticky;top:0;z-index:10;background:#ffffffed;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+    .nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}.logo{font-size:25px;font-weight:800;letter-spacing:-1px;color:var(--teal)}.logo span{color:var(--ink)}
+    nav{display:flex;gap:25px;align-items:center;font-size:14px;color:#425b65}nav a:hover{color:var(--teal)}
+    .btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:12px;padding:13px 20px;background:var(--teal);color:white;font-weight:700;cursor:pointer;transition:.2s}
+    .btn:hover{background:#075f5d;transform:translateY(-1px)}.btn.light{background:#e8f4f2;color:var(--teal)}.btn.small{padding:10px 15px;font-size:14px}
+    .menu{display:none;background:none;border:0;font-size:25px;color:var(--ink)}
+    .hero{padding:76px 0 62px;background:radial-gradient(circle at 85% 20%,#d6eeeb 0 12%,transparent 12.2%),linear-gradient(115deg,#f3faf9,#eaf5f3)}
+    .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:55px;align-items:center}.eyebrow{color:var(--teal);font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+    h1{font-size:clamp(38px,5vw,62px);line-height:1.04;letter-spacing:-2px;margin:17px 0 20px;max-width:680px}
+    .lead{font-size:19px;color:var(--muted);max-width:570px;margin-bottom:28px}.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+    .hero-card{background:white;border:1px solid var(--line);border-radius:28px;padding:28px;box-shadow:0 24px 70px #1c596012}
+    .medical-art{height:300px;border-radius:22px;background:linear-gradient(145deg,#d9f0ed,#f6fbfa);display:grid;place-items:center;position:relative;overflow:hidden}
+    .cross{width:128px;height:128px;border-radius:34px;background:var(--teal);position:relative;box-shadow:0 18px 35px #087b7833;transform:rotate(-8deg)}
+    .cross:before,.cross:after{content:"";position:absolute;background:white;border-radius:8px;left:50%;top:50%;transform:translate(-50%,-50%)}
+    .cross:before{width:72px;height:22px}.cross:after{width:22px;height:72px}
+    .bubble{position:absolute;background:white;border-radius:16px;padding:12px 16px;box-shadow:0 10px 28px #17313d14;font-size:13px;font-weight:700}.b1{top:26px;left:20px}.b2{right:18px;bottom:25px}
+    section{padding:76px 0}.section-head{max-width:650px;margin-bottom:34px}.section-head h2{font-size:clamp(28px,3vw,40px);line-height:1.15;letter-spacing:-1px;margin:8px 0 12px}.section-head p{color:var(--muted);margin:0}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{background:white;border:1px solid var(--line);border-radius:20px;padding:24px}.card-icon{width:46px;height:46px;display:grid;place-items:center;border-radius:14px;background:var(--pale);font-size:23px;margin-bottom:16px}.card h3{margin:0 0 8px;font-size:19px}.card p{margin:0;color:var(--muted);font-size:14px}
+    .about{background:#edf6f5}.about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:55px;align-items:center}.about-visual{min-height:320px;border-radius:26px;background:linear-gradient(145deg,#cce8e4,#f8fcfb);display:grid;place-items:center;font-size:100px}
+    .checks{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:22px}.check{font-size:14px;color:#3c5962}.check:before{content:"✓";color:var(--teal);font-weight:bold;margin-right:9px}
+    .doctor{padding:0;overflow:hidden}.doctor-photo{height:180px;background:linear-gradient(135deg,#d7eeeb,#f5faf9);display:grid;place-items:center;font-size:70px}.doctor-info{padding:20px}.doctor-info p{margin:4px 0;color:var(--muted);font-size:14px}.tag{display:inline-block;margin-top:12px;padding:5px 10px;border-radius:20px;background:#edf6f5;color:var(--teal);font-size:12px;font-weight:700}
+    .price{display:flex;justify-content:space-between;gap:15px;padding:17px 0;border-bottom:1px solid var(--line)}.price:last-child{border:0}.price strong{white-space:nowrap;color:var(--teal)}
+    .booking{background:var(--ink);color:white}.booking .section-head p{color:#b6c8ce}.booking-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:45px;align-items:start}
+    form{background:white;color:var(--ink);border-radius:22px;padding:28px;display:grid;grid-template-columns:1fr 1fr;gap:15px}
+    label{display:block;font-size:13px;font-weight:700;margin-bottom:6px}input,select,textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:13px;font:inherit;color:var(--ink);background:#fbfdfd}textarea{min-height:92px;resize:vertical}.full{grid-column:1/-1}.consent{display:flex;gap:10px;align-items:flex-start;font-size:12px;color:var(--muted);font-weight:400}.consent input{width:auto;margin-top:4px}.form-note{font-size:12px;color:var(--muted);margin:0}
+    footer{padding:30px 0;background:#102832;color:#c5d4d8;font-size:13px}.footer-row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.footer-links{display:flex;gap:18px;flex-wrap:wrap}
+    .notice{display:none;padding:13px;border-radius:10px;background:#e8f5ed;color:#21643a;font-size:14px}.notice.show{display:block}
+    @media(max-width:850px){nav{display:none;position:absolute;top:76px;left:0;right:0;background:white;padding:18px 25px;flex-direction:column;align-items:flex-start;border-bottom:1px solid var(--line)}nav.open{display:flex}.menu{display:block}.nav>.btn{display:none}.hero-grid,.about-grid,.booking-grid{grid-template-columns:1fr}.hero{padding-top:48px}.cards{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:560px){.wrap{width:min(100% - 28px,1160px)}section{padding:55px 0}.cards{grid-template-columns:1fr}.checks{grid-template-columns:1fr}form{grid-template-columns:1fr;padding:20px}.full{grid-column:auto}.hero-card{padding:16px}.medical-art{height:230px}}
+  </style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="logo" href="#top">Мед<span>Лайн</span></a>
+  <button class="menu" id="menuBtn" aria-label="Открыть меню">☰</button>
+  <nav id="nav"><a href="#services">Услуги</a><a href="#about">О клинике</a><a href="#doctors">Врачи</a><a href="#prices">Цены</a><a href="#contacts">Контакты</a></nav>
+  <a class="btn small" href="#booking">Записаться</a>
+</div></header>
+<main id="top">
+  <div class="hero"><div class="wrap hero-grid">
+    <div><div class="eyebrow">Частная клиника · забота каждый день</div><h1>Здоровье начинается с внимания</h1>
+      <p class="lead">Современная медицина, внимательные специалисты и понятный план заботы о вашем здоровье — в одном месте.</p>
+      <div class="hero-actions"><a class="btn" href="#booking">Записаться на приём</a><a class="btn light" href="#services">Наши услуги</a></div>
+    </div>
+    <div class="hero-card"><div class="medical-art"><div class="bubble b1">✦ Приём по записи</div><div class="cross"></div><div class="bubble b2">♡ В центре внимания — вы</div></div></div>
+  </div></div>
+
+  <section id="services"><div class="wrap"><div class="section-head"><div class="eyebrow">Направления</div><h2>Медицинская помощь, которой можно доверять</h2><p>Основные направления клиники — от профилактических осмотров до консультаций узких специалистов.</p></div>
+    <div class="cards">
+      <article class="card"><div class="card-icon">🩺</div><h3>Терапия</h3><p>Первичная консультация, диагностика распространённых заболеваний и сопровождение лечения.</p></article>
+      <article class="card"><div class="card-icon">♡</div><h3>Кардиология</h3><p>Профилактика сердечно-сосудистых заболеваний и консультации кардиолога.</p></article>
+      <article class="card"><div class="card-icon">☼</div><h3>Дерматология</h3><p>Консультации по вопросам здоровья кожи, волос и ногтей.</p></article>
+      <article class="card"><div class="card-icon">⌁</div><h3>Неврология</h3><p>Помощь при головных болях, нарушениях сна и других неврологических жалобах.</p></article>
+      <article class="card"><div class="card-icon">⌕</div><h3>Диагностика</h3><p>Лабораторные исследования и инструментальная диагностика по назначению врача.</p></article>
+      <article class="card"><div class="card-icon">✚</div><h3>Профилактика</h3><p>Профилактические осмотры и рекомендации по поддержанию здоровья.</p></article>
+    </div>
+  </div></section>
+
+  <section class="about" id="about"><div class="wrap about-grid"><div class="about-visual">✚</div><div><div class="eyebrow">О клинике</div><div class="section-head"><h2>Внимательное отношение на каждом этапе</h2><p>В «МедЛайн» мы стремимся сделать медицинскую помощь понятной и комфортной: объясняем рекомендации, отвечаем на вопросы и помогаем спланировать следующий шаг.</p></div>
+    <div class="checks"><div class="check">Запись на удобное время</div><div class="check">Понятные рекомендации</div><div class="check">Комплексный подход</div><div class="check">Внимание к деталям</div></div><p style="font-size:12px;color:#607681;margin-top:20px">Информация на сайте носит ознакомительный характер и не заменяет консультацию врача.</p></div></div></section>
+
+  <section id="doctors"><div class="wrap"><div class="section-head"><div class="eyebrow">Специалисты</div><h2>Наши врачи</h2><p>Примеры карточек специалистов для демонстрационного макета. Перед публикацией замените данные на подтверждённые сведения о сотрудниках клиники.</p></div>
+    <div class="cards">
+      <article class="card doctor"><div class="doctor-photo">👩🏻‍⚕️</div><div class="doctor-info"><h3>Анна Сергеевна</h3><p>Врач-терапевт</p><span class="tag">Первичный приём</span></div></article>
+      <article class="card doctor"><div class="doctor-photo">👨🏻‍⚕️</div><div class="doctor-info"><h3>Михаил Андреевич</h3><p>Врач-кардиолог</p><span class="tag">Консультация</span></div></article>
+      <article class="card doctor"><div class="doctor-photo">👩🏽‍⚕️</div><div class="doctor-info"><h3>Елена Викторовна</h3><p>Врач-дерматолог</p><span class="tag">Здоровье кожи</span></div></article>
+    </div>
+  </div></section>
+
+  <section id="prices" style="background:#f0f7f6"><div class="wrap"><div class="section-head"><div class="eyebrow">Стоимость</div><h2>Прозрачные цены</h2><p>Демонстрационные цены — перед публикацией укажите фактический прайс клиники.</p></div>
+    <div class="card" style="max-width:760px">
+      <div class="price"><span>Первичная консультация терапевта</span><strong>от 2 000 ₽</strong></div>
+      <div class="price"><span>Консультация кардиолога</span><strong>от 2 500 ₽</strong></div>
+      <div class="price"><span>Консультация дерматолога</span><strong>от 2 300 ₽</strong></div>
+      <div class="price"><span>Профилактический осмотр</span><strong>от 3 000 ₽</strong></div>
+    </div>
+  </div></section>
+
+  <section class="booking" id="booking"><div class="wrap booking-grid"><div><div class="eyebrow" style="color:#80d2cb">Запись на приём</div><div class="section-head"><h2>Оставьте заявку — мы свяжемся с вами</h2><p>Укажите контактные данные и удобное направление. Не отправляйте через форму диагнозы, результаты анализов и другие медицинские сведения.</p></div><p style="color:#b6c8ce;font-size:14px">После подключения сервиса заявок обращения будут поступать администратору клиники.</p></div>
+    <form id="bookingForm">
+      <div><label for="name">Ваше имя *</label><input id="name" name="name" required autocomplete="name" placeholder="Например, Анна"></div>
+      <div><label for="phone">Телефон *</label><input id="phone" name="phone" required autocomplete="tel" type="tel" placeholder="+7 (___) ___-__-__"></div>
+      <div class="full"><label for="service">Направление</label><select id="service" name="service"><option>Терапия</option><option>Кардиология</option><option>Дерматология</option><option>Неврология</option><option>Диагностика</option><option>Другое</option></select></div>
+      <div class="full"><label for="comment">Комментарий (необязательно)</label><textarea id="comment" name="comment" placeholder="Удобное время для звонка"></textarea></div>
+      <label class="consent full"><input type="checkbox" required> <span>Я согласен(на) на обработку персональных данных в соответствии с <a href="privacy.html" target="_blank" style="text-decoration:underline;color:var(--teal)">Политикой конфиденциальности</a> и даю согласие на обработку персональных данных.</span></label>
+      <button class="btn full" type="submit">Отправить заявку</button>
+      <div class="notice full" id="notice" role="status">Форма проверена! Это демонстрационный режим: заявка не отправлена в клинику. Для приёма реальных заявок подключите сервис обработки форм.</div>
+      <p class="form-note full">* Обязательные поля. Нажатие кнопки сейчас демонстрирует работу интерфейса и валидации, но не передаёт данные администратору.</p>
+    </form>
+  </div></section>
+  <section id="contacts"><div class="wrap"><div class="section-head"><div class="eyebrow">Контакты</div><h2>Будем рады помочь</h2><p>Данные ниже демонстрационные — замените адрес, телефон и график на реальные перед публикацией.</p></div>
+    <div class="cards"><div class="card"><div class="card-icon">⌖</div><h3>Адрес</h3><p>г. Москва, ул. Примерная, д. 10</p></div><div class="card"><div class="card-icon">☎</div><h3>Телефон</h3><p>+7 (000) 000-00-00</p></div><div class="card"><div class="card-icon">◷</div><h3>Режим работы</h3><p>Пн–Сб: 09:00–20:00<br>Вс: выходной</p></div></div>
+  </div></section>
+</main>
+<footer><div class="wrap footer-row"><div>© 2026 МедЛайн. Демонстрационный учебный проект.</div><div class="footer-links"><a href="privacy.html">Политика конфиденциальности</a><a href="consent.html">Согласие на обработку данных</a></div></div></footer>
+<script>
+  const menuBtn=document.getElementById('menuBtn'),nav=document.getElementById('nav');
+  menuBtn.addEventListener('click',()=>nav.classList.toggle('open'));
+  nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
+  document.getElementById('bookingForm').addEventListener('submit',e=>{
+    e.preventDefault();
+    if(!e.currentTarget.reportValidity()) return;
+    document.getElementById('notice').classList.add('show');
+    e.currentTarget.reset();
+  });
+</script>
+</body></html>
