@@ -121,58 +121,59 @@ nav.querySelectorAll('a').forEach(a =>
   a.addEventListener('click', () => nav.classList.remove('open'))
 );
 
-// Данные Telegram-бота
-const BOT_TOKEN = '9122128232:AAEelTILyeIu0I6lMg1GsEGXDiIt8zocaEE';
-const CHAT_ID = '5513416839';
-
 document.getElementById('bookingForm').addEventListener('submit', async (e) => {
   e.preventDefault();
 
-  const form = e.currentTarget;
-  if (!form.reportValidity()) return;
+  const BOT_TOKEN = '9122128232:AAEelTILyeIu0I6lMg1GsEGXDiIt8zocaEE';
+  const CHAT_ID = '5513416839';
 
-  const name = form.elements.name.value.trim();
-  const phone = form.elements.phone.value.trim();
-  const service = form.elements.service.value;
-  const comment = form.elements.comment.value.trim();
+const bookingForm = document.getElementById('bookingForm');
+const notice = document.getElementById('notice');
 
-  const message =
-    '📩 Новая заявка с сайта МедЛайн\n\n' +
-    '👤 Имя: ' + name + '\n' +
-    '📞 Телефон: ' + phone + '\n' +
-    '🩺 Направление: ' + service + '\n' +
-    '💬 Комментарий: ' + (comment || 'Нет');
+bookingForm.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  if (!bookingForm.reportValidity()) return;
 
-  const button = form.querySelector('button[type="submit"]');
-  const notice = document.getElementById('notice');
+  const data = new FormData(bookingForm);
+  const name = String(data.get('name') || '').trim();
+  const phone = String(data.get('phone') || '').trim();
+  const service = String(data.get('service') || '').trim();
+  const comment = String(data.get('comment') || '').trim();
 
+  const text = [
+    '📩 Новая заявка с сайта МедЛайн',
+    '',
+    `👤 Имя: ${name}`,
+    `📞 Телефон: ${phone}`,
+    `🩺 Направление: ${service}`,
+    `💬 Комментарий: ${comment || 'Нет'}`
+  ].join('\n');
+
+  const button = bookingForm.querySelector('button[type="submit"]');
+  const originalText = button.textContent;
   button.disabled = true;
   button.textContent = 'Отправка...';
+  notice.classList.remove('show');
 
   try {
+    // no-cors позволяет браузеру отправить простой POST без CORS-проверки.
+    // Ответ Telegram прочитать нельзя — доставку обязательно проверьте в чате.
     await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
       method: 'POST',
       mode: 'no-cors',
-      headers: {
-        'Content-Type': 'application/x-www-form-urlencoded'
-      },
-      body: new URLSearchParams({
-        chat_id: CHAT_ID,
-        text: message
-      })
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
+      body: new URLSearchParams({ chat_id: CHAT_ID, text })
     });
 
-    notice.textContent =
-      'Запрос отправлен. Проверьте Telegram, чтобы убедиться, что бот получил заявку.';
+    notice.textContent = 'Запрос отправлен из браузера. Проверьте Telegram: браузер не может подтвердить доставку ответа Telegram.';
     notice.classList.add('show');
-    form.reset();
-
+    // Не очищаем форму автоматически, пока пользователь не проверил доставку.
   } catch (error) {
-    notice.textContent = 'Не удалось отправить запрос. Попробуйте ещё раз.';
+    notice.textContent = 'Не удалось отправить запрос. Проверьте интернет-соединение и попробуйте ещё раз.';
     notice.classList.add('show');
   } finally {
     button.disabled = false;
-    button.textContent = 'Отправить заявку';
+    button.textContent = originalText;
   }
 });
 
